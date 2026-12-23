@@ -1,0 +1,205 @@
+.mascot-root .lid {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot-root .pupil,
+.mascot-root .cover-ear,
+.mascot-root .trunk,
+.mascot-root .ear,
+.mascot-root .head,
+.mascot-root .character {
+  transform-box: fill-box;
+}
+
+.mascot-root .pupil {
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.mascot-root .cover-ear {
+  transform-origin: center;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.mascot-root .ear-left {
+  transform-origin: 72% 88%;
+}
+
+.mascot-root .ear-right {
+  transform-origin: 28% 88%;
+}
+
+.mascot-root .trunk {
+  transform-origin: 50% 0%;
+}
+
+.mascot-root .head,
+.mascot-root .character {
+  transform-origin: 50% 70%;
+}
+
+.mascot-root[data-state="idle"] .character {
+  animation: mascot-breathe 3.6s ease-in-out infinite;
+}
+
+.mascot-root[data-state="idle"] .ear-left {
+  animation: ear-wiggle-left 5.4s ease-in-out infinite;
+}
+
+.mascot-root[data-state="idle"] .ear-right {
+  animation: ear-wiggle-right 5.4s ease-in-out infinite;
+}
+
+.mascot-root[data-state="idle"] .lid,
+.mascot-root[data-state="look-email"] .lid {
+  animation: mascot-blink 4.8s ease-in-out infinite;
+}
+
+.mascot-root[data-state="look-email"] .pupil {
+  transform: translate(0, 6px);
+}
+
+.cover-ear-left {
+  transform: translate(-44px, 0);
+}
+
+.cover-ear-right {
+  transform: translate(44px, 0);
+}
+
+.mascot-root[data-state="cover"] .ear,
+.mascot-root[data-state="peek"] .ear {
+  opacity: 0;
+}
+
+.mascot-root[data-state="cover"] .cover-ear-left,
+.mascot-root[data-state="cover"] .cover-ear-right,
+.mascot-root[data-state="peek"] .cover-ear-left {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.mascot-root[data-state="peek"] .cover-ear-right {
+  opacity: 1;
+  transform: translate(22px, -26px) rotate(16deg);
+}
+
+.mascot-root[data-state="peek"] .pupil-right {
+  transform: translate(2px, 1px);
+}
+
+.mascot-root[data-state="error"] .head {
+  animation: head-shake 0.48s ease-in-out;
+}
+
+.mascot-root[data-state="submitting"] .trunk {
+  animation: trunk-swing 0.8s ease-in-out infinite;
+}
+
+.mascot-still,
+.mascot-still * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-root,
+  .mascot-root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  50% {
+    transform: translateY(1px) scale(1.012, 1.028);
+  }
+}
+
+@keyframes ear-wiggle-left {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  82% {
+    transform: rotate(-7deg);
+  }
+
+  91% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ear-wiggle-right {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  82% {
+    transform: rotate(7deg);
+  }
+
+  91% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  42%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+
+  46% {
+    opacity: 1;
+  }
+}
+
+@keyframes head-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  20% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+
+  40% {
+    transform: translateX(3px) rotate(2deg);
+  }
+
+  60% {
+    transform: translateX(-2px) rotate(-1.5deg);
+  }
+
+  80% {
+    transform: translateX(2px) rotate(1.5deg);
+  }
+}
+
+@keyframes trunk-swing {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
